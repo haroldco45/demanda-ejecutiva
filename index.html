@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demanda Ejecutiva — Guía Legal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2d42;
+    --navy-light: #243d57;
+    --gold: #c8a84b;
+    --gold-light: #e2c97e;
+    --gold-pale: #f5edd6;
+    --cream: #faf7f0;
+    --text: #2c1810;
+    --text-mid: #4a3728;
+    --text-light: #7a6558;
+    --white: #ffffff;
+    --accent-red: #8b1a1a;
+    --border: rgba(200,168,75,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(200,168,75,0.18) 0%, transparent 70%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(200,168,75,0.04) 60px,
+        rgba(200,168,75,0.04) 61px
+      );
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    margin-bottom: 22px;
+  }
+
+  .header-badge svg {
+    width: 14px; height: 14px; fill: var(--gold);
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  header h1 span {
+    color: var(--gold);
+  }
+
+  header .subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .header-divider .line {
+    width: 60px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .header-divider svg {
+    width: 18px; height: 18px; fill: var(--gold); opacity: 0.7;
+  }
+
+  .header-intro {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ── NAV PILLS ── */
+  nav {
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--gold-light); }
+
+  .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-icon {
+    width: 52px; height: 52px;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+  }
+
+  .sec-head-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .sec-head-text p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid #e8e0d0;
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(13,27,42,0.08);
+  }
+
+  .card-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .card-accent.red { background: var(--accent-red); }
+  .card-accent.navy { background: var(--navy); }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .card p, .card li {
+    font-size: 0.94rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 8px;
+  }
+
+  .card ul li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid #f0ebe0;
+  }
+
+  .card ul li:last-child { border-bottom: none; }
+
+  .card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* ── DEFINITION BOX ── */
+  .def-box {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .def-box::before {
+    content: '§';
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 6rem;
+    color: rgba(200,168,75,0.08);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .def-box blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .def-box .def-source {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  /* ── STEP LIST ── */
+  .steps {
+    counter-reset: steps;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #e0d8c8;
+  }
+
+  .step:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .step-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .step-body p {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ── DOCS GRID ── */
+  .docs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .doc-item {
+    background: var(--white);
+    border: 1px solid #e8e0d0;
+    border-top: 3px solid var(--gold);
+    border-radius: 3px;
+    padding: 18px 16px;
+    transition: transform 0.2s;
+  }
+
+  .doc-item:hover { transform: translateY(-2px); }
+
+  .doc-item .doc-icon { font-size: 1.6rem; margin-bottom: 10px; }
+
+  .doc-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .doc-item p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    border-radius: 3px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .alert-gold {
+    background: #fdf8ee;
+    border: 1px solid rgba(200,168,75,0.4);
+    border-left: 4px solid var(--gold);
+  }
+
+  .alert-red {
+    background: #fdf0f0;
+    border: 1px solid rgba(139,26,26,0.2);
+    border-left: 4px solid var(--accent-red);
+  }
+
+  .alert-navy {
+    background: #f0f3f7;
+    border: 1px solid rgba(13,27,42,0.15);
+    border-left: 4px solid var(--navy);
+  }
+
+  .alert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+
+  .alert-content strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .alert-content p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ── TWO COLUMNS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+    .docs-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+    background: var(--white);
+    border: 1px solid #e8e0d0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .compare-table thead tr {
+    background: var(--navy);
+  }
+
+  .compare-table thead th {
+    padding: 14px 16px;
+    text-align: left;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .compare-table tbody tr {
+    border-bottom: 1px solid #f0ebe0;
+    transition: background 0.15s;
+  }
+
+  .compare-table tbody tr:last-child { border-bottom: none; }
+  .compare-table tbody tr:hover { background: var(--gold-pale); }
+
+  .compare-table td {
+    padding: 12px 16px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  .compare-table td:first-child {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-gold { background: var(--gold-pale); color: #7a5f1a; }
+  .tag-navy { background: #e8edf3; color: var(--navy); }
+  .tag-red  { background: #fde8e8; color: var(--accent-red); }
+
+  /* ── FAQ ── */
+  .faq-item {
+    background: var(--white);
+    border: 1px solid #e8e0d0;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--navy);
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .faq-q:hover { background: var(--gold-pale); }
+
+  .faq-q .arrow {
+    color: var(--gold);
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .faq-q.open .arrow { transform: rotate(90deg); }
+
+  .faq-a {
+    display: none;
+    padding: 0 20px 18px;
+    font-size: 0.91rem;
+    color: var(--text-mid);
+    line-height: 1.72;
+    border-top: 1px solid #f0ebe0;
+    padding-top: 14px;
+  }
+
+  .faq-a.show { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(200,168,75,0.25);
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.5px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  footer strong {
+    color: rgba(200,168,75,0.6);
+    font-weight: 400;
+  }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: #f7f4ee;
+    border: 1px solid #e0d8c5;
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .disclaimer p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-style: italic;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7L12 2zm0 2.3l7 3.9v8.6l-7 3.9-7-3.9V8.2l7-3.9z"/></svg>
+      Herramienta Educativa Legal
+    </div>
+    <h1>Demanda <span>Ejecutiva</span></h1>
+    <p class="subtitle">Guía completa para entender el proceso de cobro judicial en Colombia</p>
+    <div class="header-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      <div class="line"></div>
+    </div>
+    <p class="header-intro">
+      Cuando alguien te debe dinero y tienes documentos que lo prueban, la ley colombiana te otorga herramientas efectivas para recuperarlo. Conoce cómo funciona la demanda ejecutiva paso a paso.
+    </p>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('que-es', this)">¿Qué es?</button>
+    <button class="nav-btn" onclick="showSection('documentos', this)">Documentos</button>
+    <button class="nav-btn" onclick="showSection('proceso', this)">El Proceso</button>
+    <button class="nav-btn" onclick="showSection('medidas', this)">Medidas Cautelares</button>
+    <button class="nav-btn" onclick="showSection('tipos', this)">Tipos</button>
+    <button class="nav-btn" onclick="showSection('faq', this)">Preguntas</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ── SECCIÓN 1: QUÉ ES ── -->
+  <div class="section active" id="que-es">
+    <div class="sec-head">
+      <div class="sec-icon">⚖️</div>
+      <div class="sec-head-text">
+        <h2>¿Qué es una Demanda Ejecutiva?</h2>
+        <p>Fundamentos del proceso ejecutivo en el derecho colombiano</p>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <blockquote>
+        "La demanda ejecutiva es una acción judicial que permite a un acreedor exigir coactivamente el cumplimiento de una obligación clara, expresa y exigible, respaldada por un título ejecutivo."
+      </blockquote>
+      <p class="def-source">— Código General del Proceso · Ley 1564 de 2012</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-accent"></div>
+        <h3>¿Para qué sirve?</h3>
+        <p>Es el mecanismo legal para cobrar deudas de dinero, entrega de bienes o cumplimiento de obligaciones cuando el deudor no cumple voluntariamente y existe un documento que prueba la deuda.</p>
+      </div>
+      <div class="card">
+        <div class="card-accent navy"></div>
+        <h3>¿Quiénes intervienen?</h3>
+        <ul>
+          <li><strong>Demandante:</strong> quien cobra (acreedor)</li>
+          <li><strong>Demandado:</strong> quien debe (deudor)</li>
+          <li><strong>Juez:</strong> civil del circuito o municipal</li>
+          <li><strong>Abogado:</strong> obligatorio para presentar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent red"></div>
+      <h3>Requisitos esenciales del título ejecutivo</h3>
+      <p>Para que proceda la demanda ejecutiva, la obligación debe cumplir tres condiciones:</p>
+      <ul>
+        <li><strong>Clara:</strong> la deuda debe estar determinada, sin ambigüedades sobre quién debe, a quién y cuánto</li>
+        <li><strong>Expresa:</strong> debe constar en un documento escrito, no ser verbal ni presumida</li>
+        <li><strong>Exigible:</strong> el plazo de pago debe haber vencido o la condición debe haberse cumplido</li>
+      </ul>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-icon">💡</div>
+      <div class="alert-content">
+        <strong>¿Sabías esto?</strong>
+        <p>En Colombia, el proceso ejecutivo está regulado por el <em>Código General del Proceso (CGP)</em> — Ley 1564 de 2012 — y es uno de los procesos más utilizados para recuperar deudas de forma legal y efectiva.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-navy">
+      <div class="alert-icon">⏱️</div>
+      <div class="alert-content">
+        <strong>Prescripción de la acción ejecutiva</strong>
+        <p>El derecho a iniciar una demanda ejecutiva puede prescribir. Por regla general, las acciones ejecutivas prescriben en <strong>5 años</strong> desde que la obligación se hizo exigible (salvo norma especial). Actuar oportunamente es clave.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN 2: DOCUMENTOS ── -->
+  <div class="section" id="documentos">
+    <div class="sec-head">
+      <div class="sec-icon">📋</div>
+      <div class="sec-head-text">
+        <h2>Títulos Ejecutivos</h2>
+        <p>Documentos que prestan mérito ejecutivo según la ley colombiana</p>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-content">
+        <strong>Importante</strong>
+        <p>Sin un título ejecutivo válido no puede iniciarse el proceso. El documento es la base de toda la acción judicial.</p>
+      </div>
+    </div>
+
+    <div class="docs-grid">
+      <div class="doc-item">
+        <div class="doc-icon">📄</div>
+        <h4>Pagaré</h4>
+        <p>Documento donde el deudor promete pagar una suma de dinero en fecha determinada. Muy usado en operaciones comerciales.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🔄</div>
+        <h4>Letra de Cambio</h4>
+        <p>Orden escrita de pago que involucra tres partes: librador, librado y beneficiario. Común en comercio.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🏦</div>
+        <h4>Cheque</h4>
+        <p>Título valor girado contra una cuenta bancaria. Si es devuelto por fondos insuficientes, presta mérito ejecutivo.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">📜</div>
+        <h4>Escritura Pública</h4>
+        <p>Documento notarial que contiene obligaciones de dar, hacer o no hacer. Tiene plena fuerza ejecutiva.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">⚖️</div>
+        <h4>Sentencia Ejecutoriada</h4>
+        <p>Decisión judicial en firme que ordena el pago de sumas de dinero o el cumplimiento de obligaciones.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🤝</div>
+        <h4>Acta de Conciliación</h4>
+        <p>Acuerdo de pago logrado ante conciliador certificado. Si el deudor incumple, puede ejecutarse judicialmente.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🏢</div>
+        <h4>Contratos con Cláusula</h4>
+        <p>Contratos que contienen cláusulas de aceleración o confesión de deuda pueden constituir título ejecutivo.</p>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🧾</div>
+        <h4>Factura Cambiaria</h4>
+        <p>Factura de compraventa o transporte aceptada expresamente por el deudor. Presta mérito ejecutivo si cumple requisitos.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent red"></div>
+      <h3>Documentos que NO prestan mérito ejecutivo por sí solos</h3>
+      <ul>
+        <li>Facturas de venta ordinarias sin aceptación expresa del deudor</li>
+        <li>Mensajes de texto o WhatsApp (pueden ser prueba auxiliar, no título ejecutivo)</li>
+        <li>Declaraciones verbales o promesas no documentadas</li>
+        <li>Contratos sin obligación de pago determinada o determinable</li>
+        <li>Correos electrónicos sin firma digital certificada (en la mayoría de casos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN 3: PROCESO ── -->
+  <div class="section" id="proceso">
+    <div class="sec-head">
+      <div class="sec-icon">🗂️</div>
+      <div class="sec-head-text">
+        <h2>El Proceso Paso a Paso</h2>
+        <p>Cómo se desarrolla una demanda ejecutiva ante los juzgados colombianos</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Consulta con abogado y evaluación del título</h4>
+          <p>El primer paso es consultar a un abogado quien evaluará si el documento que tienes constituye un título ejecutivo válido. Sin este análisis previo, el proceso puede fracasar desde el inicio.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Presentación de la demanda ejecutiva</h4>
+          <p>El abogado redacta y presenta la demanda ante el juzgado competente (civil municipal para cuantías menores, civil del circuito para mayores). Se adjunta el título ejecutivo y demás pruebas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Mandamiento de pago</h4>
+          <p>Si el juez verifica que la demanda cumple los requisitos, libra el <strong>mandamiento de pago</strong> — una orden judicial al deudor para que pague en un plazo determinado (usualmente 5 días) la suma adeudada más intereses y costas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Notificación al deudor</h4>
+          <p>El mandamiento de pago debe notificarse personalmente al demandado. A partir de la notificación corre el término para que el deudor pague, proponga excepciones o conteste.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Decreto y práctica de medidas cautelares</h4>
+          <p>Simultáneamente o después, el demandante puede solicitar el embargo y secuestro de bienes del deudor para garantizar el pago de la deuda.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h4>Excepciones del demandado</h4>
+          <p>El deudor tiene 10 días hábiles para proponer excepciones (pago, prescripción, nulidad del título, etc.). Si no lo hace, el proceso continúa automáticamente.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h4>Sentencia o terminación anticipada</h4>
+          <p>Si no hay excepciones, el juez dicta sentencia ordenando el remate de bienes o el pago. Si el deudor paga antes, el proceso termina. Si hay excepciones, hay audiencia y debate probatorio.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <h4>Liquidación del crédito y remate</h4>
+          <p>Si no hay pago voluntario, se procede a la <strong>liquidación del crédito</strong> (capital + intereses + costas) y al <strong>remate judicial</strong> de los bienes embargados para cubrir la deuda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-navy">
+      <div class="alert-icon">📅</div>
+      <div class="alert-content">
+        <strong>¿Cuánto tiempo toma el proceso?</strong>
+        <p>Un proceso ejecutivo sin complicaciones puede durar entre <strong>6 meses y 2 años</strong>. Si el deudor propone excepciones o el proceso se complica, puede extenderse más. La congestión judicial también influye.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN 4: MEDIDAS CAUTELARES ── -->
+  <div class="section" id="medidas">
+    <div class="sec-head">
+      <div class="sec-icon">🔒</div>
+      <div class="sec-head-text">
+        <h2>Medidas Cautelares</h2>
+        <p>Herramientas para asegurar el pago mientras dura el proceso judicial</p>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-icon">⚡</div>
+      <div class="alert-content">
+        <strong>¿Por qué son fundamentales?</strong>
+        <p>Las medidas cautelares evitan que el deudor oculte, transfiera o destruya sus bienes durante el proceso, garantizando que al final haya con qué pagar la deuda.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent"></div>
+      <h3>🏠 Embargo</h3>
+      <p>Medida judicial que afecta e inmoviliza jurídicamente los bienes del deudor. El bien queda a disposición del juzgado y no puede ser vendido ni transferido libremente. Se puede embargar:</p>
+      <ul>
+        <li>Bienes inmuebles (casas, locales, lotes) — registro en catastro</li>
+        <li>Vehículos — registro en tránsito</li>
+        <li>Cuentas bancarias y saldos</li>
+        <li>Salarios (hasta el 50% del monto que exceda el salario mínimo)</li>
+        <li>Acciones, títulos valores, inversiones</li>
+        <li>Establecimientos de comercio</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-accent navy"></div>
+      <h3>🔑 Secuestro</h3>
+      <p>Medida complementaria al embargo que implica la <strong>entrega material del bien</strong> a un auxiliar de la justicia (secuestre) para su custodia y administración. Se aplica principalmente sobre bienes muebles, vehículos y establecimientos de comercio.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-accent red"></div>
+      <h3>⚠️ Bienes inembargables en Colombia</h3>
+      <p>No todo puede embargarse. La ley protege ciertos bienes:</p>
+      <ul>
+        <li>Salario mínimo legal mensual vigente (SMLMV) — completamente inembargable</li>
+        <li>Bienes de uso personal del deudor y su familia (ropa, elementos básicos)</li>
+        <li>Los lechos del deudor, su cónyuge e hijos</li>
+        <li>Patrimonio de familia no gravado</li>
+        <li>Prestaciones sociales y pensiones en ciertos límites</li>
+        <li>Bienes de uso público del Estado</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="alert alert-navy">
+        <div class="alert-icon">📋</div>
+        <div class="alert-content">
+          <strong>Registro del embargo</strong>
+          <p>Para que el embargo sea efectivo, debe inscribirse en el registro correspondiente: Oficina de Registro de Instrumentos Públicos (inmuebles), Runt (vehículos) o entidad financiera (cuentas).</p>
+        </div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🔓</div>
+        <div class="alert-content">
+          <strong>Levantamiento del embargo</strong>
+          <p>El embargo se levanta cuando el deudor paga la totalidad de la deuda (capital, intereses y costas) o cuando presta caución suficiente a satisfacción del juez.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN 5: TIPOS ── -->
+  <div class="section" id="tipos">
+    <div class="sec-head">
+      <div class="sec-icon">📊</div>
+      <div class="sec-head-text">
+        <h2>Tipos de Obligaciones Ejecutables</h2>
+        <p>Comparativo de las principales modalidades del proceso ejecutivo</p>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Tipo de obligación</th>
+          <th>¿Qué se cobra?</th>
+          <th>Ejemplo</th>
+          <th>Proceso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Dar suma de dinero</td>
+          <td>Capital + intereses + costas procesales</td>
+          <td>Préstamo impago, pagaré vencido</td>
+          <td><span class="tag tag-gold">Ejecutivo singular</span></td>
+        </tr>
+        <tr>
+          <td>Hacer</td>
+          <td>Cumplimiento de una obra o actividad específica</td>
+          <td>Contrato de construcción incumplido</td>
+          <td><span class="tag tag-navy">Ejecutivo de hacer</span></td>
+        </tr>
+        <tr>
+          <td>No hacer</td>
+          <td>Abstención de una conducta + indemnización</td>
+          <td>Incumplimiento de cláusula de no competencia</td>
+          <td><span class="tag tag-navy">Ejecutivo de no hacer</span></td>
+        </tr>
+        <tr>
+          <td>Entregar cosa</td>
+          <td>Entrega del bien más daños y perjuicios</td>
+          <td>Arrendatario que no devuelve inmueble</td>
+          <td><span class="tag tag-gold">Ejecutivo de dar</span></td>
+        </tr>
+        <tr>
+          <td>Hipoteca / Prenda</td>
+          <td>Pago con el bien dado en garantía</td>
+          <td>Crédito hipotecario impago</td>
+          <td><span class="tag tag-red">Ejecutivo con garantía real</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <div class="card-accent"></div>
+      <h3>Proceso Ejecutivo Singular vs. Universal</h3>
+      <ul>
+        <li><strong>Singular:</strong> un solo acreedor demanda a un deudor por una deuda específica — el caso más común</li>
+        <li><strong>Universal (Concursal):</strong> cuando el deudor tiene múltiples acreedores y se tramita todo en un solo proceso de liquidación (insolvencia)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-accent navy"></div>
+      <h3>Costas del proceso — ¿Quién paga?</h3>
+      <p>Si el acreedor gana el proceso, el juez condena al deudor a pagar las <strong>costas procesales</strong>, que incluyen honorarios del abogado (agencias en derecho) y gastos del proceso. Esto hace que el costo real para el acreedor se reduzca significativamente si el proceso es exitoso.</p>
+    </div>
+  </div>
+
+  <!-- ── SECCIÓN 6: FAQ ── -->
+  <div class="section" id="faq">
+    <div class="sec-head">
+      <div class="sec-icon">❓</div>
+      <div class="sec-head-text">
+        <h2>Preguntas Frecuentes</h2>
+        <p>Dudas comunes sobre la demanda ejecutiva en Colombia</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Necesito obligatoriamente un abogado para demandar?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        Sí. En Colombia, para presentar una demanda ejecutiva ante cualquier juzgado es obligatorio actuar a través de un abogado titulado con tarjeta profesional vigente. La representación legal es un requisito de procedibilidad — sin abogado, la demanda no es admitida.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué pasa si el deudor no tiene bienes conocidos?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        El proceso puede iniciarse igualmente y el mandamiento de pago se libra. Sin embargo, si no se encuentran bienes para embargar, el proceso queda "en espera" hasta que el deudor adquiera bienes. Algunas acciones útiles: consultar el RUNT (vehículos), el registro de instrumentos públicos (inmuebles) y las centrales de información financiera. También es posible solicitar al juez medidas para localizar bienes.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Un WhatsApp o correo electrónico puede servir como prueba?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        Por sí solos, los mensajes de WhatsApp y correos electrónicos no constituyen títulos ejecutivos. Sin embargo, pueden servir como prueba complementaria en otros tipos de procesos (declarativos) donde se pretenda declarar la existencia de una deuda para luego ejecutarla. Para el proceso ejecutivo, se necesita un documento que preste mérito ejecutivo directamente.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué son las excepciones y cómo me afectan?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        Las excepciones son los mecanismos de defensa del deudor. Puede alegar: que ya pagó (pago total), que la deuda prescribió, que el título es nulo, que hubo compensación, novación o confusión, entre otras. Si las excepciones prosperan, el proceso termina a favor del deudor. Por eso, un buen título ejecutivo bien documentado reduce el riesgo de excepciones exitosas.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Se puede cobrar por esta vía una deuda de servicios prestados?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        Depende de la documentación. Si existe una factura cambiaria de servicios debidamente aceptada, o un contrato que contenga cláusulas que presten mérito ejecutivo, sí es posible. De lo contrario, habría que iniciar primero un proceso declarativo para que el juez declare la existencia y cuantía de la deuda, y luego ejecutar esa sentencia.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Cuánto cuesta iniciar una demanda ejecutiva?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        Los costos incluyen: honorarios del abogado (variable según la cuantía y la complejidad — en Colombia suelen ser un porcentaje del valor cobrado o una tarifa fija), gastos de notificación, gastos de registro del embargo y auxiliares de la justicia (secuestres, peritos). Si el proceso es exitoso, estos costos son recuperables en la condena en costas al deudor.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué juzgado es el competente para mi caso?
+        <span class="arrow">▶</span>
+      </div>
+      <div class="faq-a">
+        La competencia se determina principalmente por la cuantía. Los Juzgados Civiles Municipales conocen procesos de menor cuantía (hasta 40 SMLMV) y mínima cuantía (hasta 10 SMLMV). Los Juzgados Civiles del Circuito conocen procesos de mayor cuantía (más de 40 SMLMV). El lugar es, por regla general, el del domicilio del demandado o el del lugar de cumplimiento de la obligación.
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <span style="font-size:1.2rem; flex-shrink:0;">⚠️</span>
+      <p>Esta aplicación es de carácter exclusivamente educativo e informativo. No constituye asesoría jurídica ni reemplaza la consulta con un abogado titulado. Para iniciar cualquier acción legal, consulte siempre a un profesional del derecho.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Desarrollada por Vibras Positivas HM</strong> — Derechos de Autor Reservados · Colombia 2025</p>
+</footer>
+
+<!-- ── BOTÓN IA FLOTANTE ── -->
+<button class="ai-fab" onclick="toggleAI()" title="Consultar con IA">
+  <span class="ai-fab-icon">⚖️</span>
+  <span class="ai-fab-label">Consultor IA</span>
+</button>
+
+<!-- ── MODAL CHAT IA ── -->
+<div class="ai-overlay" id="aiOverlay" onclick="closeAIOverlay(event)">
+  <div class="ai-modal">
+    <div class="ai-modal-header">
+      <div class="ai-modal-title">
+        <span class="ai-title-icon">⚖️</span>
+        <div>
+          <strong>Consultor Legal IA</strong>
+          <span>Especialista en Demanda Ejecutiva · Colombia</span>
+        </div>
+      </div>
+      <button class="ai-close" onclick="toggleAI()">✕</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg ai-msg-bot">
+        <div class="ai-msg-bubble">
+          👋 Hola, soy tu consultor legal especializado en <strong>Demanda Ejecutiva</strong> colombiana. Puedo orientarte sobre títulos ejecutivos, el proceso judicial, medidas cautelares, prescripción y más.<br><br>
+          ⚠️ <em>Recuerda: soy una herramienta educativa. Para tu caso específico, consulta siempre a un abogado titulado.</em><br><br>
+          ¿Cuál es tu duda?
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-suggestions">
+      <button onclick="sendSuggestion('¿Qué documentos necesito para iniciar una demanda ejecutiva?')">📄 ¿Qué documentos necesito?</button>
+      <button onclick="sendSuggestion('¿Cuánto tiempo tarda el proceso ejecutivo en Colombia?')">⏱️ ¿Cuánto tarda el proceso?</button>
+      <button onclick="sendSuggestion('¿Qué bienes se pueden embargar al deudor?')">🏠 ¿Qué bienes se embargan?</button>
+    </div>
+
+    <div class="ai-input-area">
+      <textarea id="aiInput" placeholder="Escribe tu consulta sobre demanda ejecutiva..." rows="2" onkeydown="handleKey(event)"></textarea>
+      <button class="ai-send" id="aiSendBtn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ── FAB ── */
+  .ai-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    z-index: 999;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    padding: 12px 20px 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(13,27,42,0.35), 0 0 0 0 rgba(200,168,75,0.4);
+    animation: fabPulse 2.5s infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .ai-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(13,27,42,0.45);
+    animation: none;
+  }
+
+  @keyframes fabPulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(13,27,42,0.35), 0 0 0 0 rgba(200,168,75,0.5); }
+    50%       { box-shadow: 0 6px 24px rgba(13,27,42,0.35), 0 0 0 8px rgba(200,168,75,0); }
+  }
+
+  .ai-fab-icon { font-size: 1.2rem; }
+
+  .ai-fab-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* ── OVERLAY ── */
+  .ai-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,42,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 20px 20px 90px;
+  }
+
+  .ai-overlay.open { display: flex; }
+
+  /* ── MODAL ── */
+  .ai-modal {
+    width: 100%;
+    max-width: 420px;
+    background: var(--cream);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 75vh;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── HEADER ── */
+  .ai-modal-header {
+    background: var(--navy);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ai-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ai-title-icon { font-size: 1.4rem; }
+
+  .ai-modal-title strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .ai-modal-title span {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .ai-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: rgba(255,255,255,0.6);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .ai-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+  /* ── MESSAGES ── */
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+
+  .ai-msg { display: flex; }
+  .ai-msg-bot { justify-content: flex-start; }
+  .ai-msg-user { justify-content: flex-end; }
+
+  .ai-msg-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .ai-msg-bot .ai-msg-bubble {
+    background: var(--white);
+    border: 1px solid #e8e0d0;
+    color: var(--text-mid);
+    border-bottom-left-radius: 4px;
+  }
+
+  .ai-msg-user .ai-msg-bubble {
+    background: var(--navy);
+    color: rgba(255,255,255,0.9);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Typing indicator */
+  .ai-typing .ai-msg-bubble {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 14px 18px;
+  }
+
+  .ai-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: dotBounce 1.2s infinite;
+  }
+  .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+  .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dotBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+    40%           { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── SUGGESTIONS ── */
+  .ai-suggestions {
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+    border-top: 1px solid #f0ebe0;
+  }
+
+  .ai-suggestions::-webkit-scrollbar { display: none; }
+
+  .ai-suggestions button {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.2s;
+  }
+
+  .ai-suggestions button:hover {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  /* ── INPUT ── */
+  .ai-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid #e8e0d0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    background: var(--white);
+    flex-shrink: 0;
+  }
+
+  .ai-input-area textarea {
+    flex: 1;
+    border: 1px solid #ddd5c5;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    background: var(--cream);
+    transition: border-color 0.2s;
+  }
+
+  .ai-input-area textarea:focus { border-color: var(--gold); }
+
+  .ai-send {
+    width: 38px; height: 38px;
+    background: var(--navy);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .ai-send:hover { background: var(--navy-light); transform: scale(1.05); }
+  .ai-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .ai-send svg {
+    width: 16px; height: 16px;
+    stroke: var(--gold);
+  }
+
+  @media (max-width: 460px) {
+    .ai-overlay { padding: 0; align-items: flex-end; }
+    .ai-modal { max-width: 100%; border-radius: 16px 16px 0 0; max-height: 85vh; }
+  }
+</style>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('show');
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      answer.classList.add('show');
+    }
+  }
+
+  // ── IA CHAT ──
+  const SYSTEM_PROMPT = `Eres un asistente legal educativo especializado en Demanda Ejecutiva colombiana. 
+Tu función es orientar a personas sobre el proceso ejecutivo según el Código General del Proceso (Ley 1564 de 2012) y la legislación colombiana vigente.
+
+Responde siempre en español, de forma clara, estructurada y accesible para personas sin formación jurídica.
+Usa emojis ocasionalmente para hacer la respuesta más legible.
+Sé preciso, concreto y útil.
+
+Al final de cada respuesta que involucre situaciones específicas del usuario, recuerda brevemente que debe consultar un abogado titulado para su caso particular.
+
+Temas que puedes abordar:
+- Títulos ejecutivos (pagaré, letra de cambio, cheque, escritura pública, sentencia, conciliación, factura cambiaria)
+- Requisitos del título ejecutivo (clara, expresa, exigible)
+- Etapas del proceso ejecutivo
+- Mandamiento de pago
+- Medidas cautelares: embargo y secuestro
+- Bienes embargables e inembargables
+- Excepciones del deudor
+- Prescripción de la acción ejecutiva
+- Competencia de los juzgados
+- Costas procesales
+- Diferencia entre proceso ejecutivo singular y universal`;
+
+  let chatHistory = [];
+  let isLoading = false;
+
+  function toggleAI() {
+    const overlay = document.getElementById('aiOverlay');
+    overlay.classList.toggle('open');
+    if (overlay.classList.contains('open')) {
+      setTimeout(() => document.getElementById('aiInput').focus(), 300);
+    }
+  }
+
+  function closeAIOverlay(e) {
+    if (e.target === document.getElementById('aiOverlay')) toggleAI();
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function sendSuggestion(text) {
+    document.getElementById('aiInput').value = text;
+    sendMessage();
+  }
+
+  function appendMsg(role, html) {
+    const box = document.getElementById('aiMessages');
+    const wrap = document.createElement('div');
+    wrap.className = `ai-msg ai-msg-${role}`;
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-msg-bubble';
+    bubble.innerHTML = html;
+    wrap.appendChild(bubble);
+    box.appendChild(wrap);
+    box.scrollTop = box.scrollHeight;
+    return wrap;
+  }
+
+  function showTyping() {
+    const box = document.getElementById('aiMessages');
+    const wrap = document.createElement('div');
+    wrap.className = 'ai-msg ai-msg-bot ai-typing';
+    wrap.id = 'typingIndicator';
+    wrap.innerHTML = '<div class="ai-msg-bubble"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>';
+    box.appendChild(wrap);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('typingIndicator');
+    if (el) el.remove();
+  }
+
+  function formatResponse(text) {
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>')
+      .replace(/^- (.+)/gm, '• $1');
+  }
+
+  async function sendMessage() {
+    if (isLoading) return;
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    appendMsg('user', text);
+    chatHistory.push({ role: 'user', content: text });
+
+    isLoading = true;
+    document.getElementById('aiSendBtn').disabled = true;
+    showTyping();
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: chatHistory
+        })
+      });
+
+      const data = await response.json();
+      hideTyping();
+
+      if (data.error) {
+        appendMsg('bot', `⚠️ <em>Error: ${data.error.message}</em>`);
+      } else {
+        const reply = data.content.map(b => b.text || '').join('');
+        chatHistory.push({ role: 'assistant', content: reply });
+        appendMsg('bot', formatResponse(reply));
+      }
+    } catch (err) {
+      hideTyping();
+      appendMsg('bot', '⚠️ <em>No se pudo conectar con el servicio. Verifica tu conexión e intenta de nuevo.</em>');
+    }
+
+    isLoading = false;
+    document.getElementById('aiSendBtn').disabled = false;
+    document.getElementById('aiInput').focus();
+  }
+</script>
+</body>
+</html>
